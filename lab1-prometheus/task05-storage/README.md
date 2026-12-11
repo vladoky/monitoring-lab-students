@@ -34,11 +34,13 @@ docker compose up -d
 ## Шаг 3. Загляните внутрь хранилища
 
 ```bash
-docker compose exec prometheus ls -l /prometheus
+docker compose exec prometheus ls /prometheus/data
 ```
 
-Увидите каталоги `chunks_head`, `wal` и блоки вида `01K...` —
-Prometheus пишет данные блоками по два часа.
+Увидите каталоги `chunks_head` и `wal` — Prometheus пишет данные
+сначала в оперативный «головной» кусок и журнал WAL; блоки вида
+`01K...` появятся примерно через два часа работы (нарезка блоками —
+по расписанию, нам ждать необязательно).
 
 **Вопрос письменно:** зачем нужен WAL (write-ahead log), если данные
 и так пишутся в блоки?
